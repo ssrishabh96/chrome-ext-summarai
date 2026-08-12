@@ -1,0 +1,20 @@
+/* SummarAI — Ad Styles */
+
+.native-ad-card {
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.ad-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.ad-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to SummarAI</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="onboarding-container">
+    <!-- Step 1: Welcome -->
+    <div class="step active" id="step1">
+      <div class="step-icon">✦</div>
+      <h1>Welcome to SummarAI</h1>
+      <p class="subtitle">Summarize any page in one click. Private. On-device. Free.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-emoji">🔒</span>
+          <h3>100% Private</h3>
+          <p>Your data never leaves your browser. No cloud, no API keys, no accounts.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">⚡</span>
+          <h3>Instant Summaries</h3>
+          <p>AI-powered summarization in seconds. Four modes for different needs.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🎯</span>
+          <h3>Multiple Modes</h3>
+          <p>Key Points, Executive, TLDR, or Custom prompts — your choice.</p>
+        </div>
+      </div>
+      <button class="next-btn" onclick="nextStep(2)">Get Started →</button>
+    </div>
+
+    <!-- Step 2: Quick Tour -->
+    <div class="step" id="step2">
+      <div class="step-icon">🎓</div>
+      <h2>How to Use SummarAI</h2>
+      <div class="tour-items">
+        <div class="tour-item">
+          <span class="tour-number">1</span>
+          <div>
+            <strong>Click the SummarAI icon</strong> in your toolbar or press <kbd>Alt</kbd>+<kbd>S</kbd>
+          </div>
+        </div>
+        <div class="tour-item">
+          <span class="tour-number">2</span>
+          <div>
+            <strong>Choose your mode</strong> — Key Points, Executive, TLDR, or Custom
+          </div>
+        </div>
+        <div class="tour-item">
+          <span class="tour-number">3</span>
+          <div>
+            <strong>Hit Summarize</strong> — your summary appears in the side panel
+          </div>
+        </div>
+      </div>
+      <div class="ai-status" id="aiStatus">
+        <div class="status-checking">Checking AI support...</div>
+      </div>
+      <button class="next-btn" onclick="nextStep(3)">Next →</button>
+      <button class="back-btn" onclick="nextStep(1)">← Back</button>
+    </div>
+
+    <!-- Step 3: Ready -->
+    <div class="step" id="step3">
+      <div class="step-icon">🚀</div>
+      <h2>You're All Set!</h2>
+      <p class="subtitle">Open any article or page and click the SummarAI icon to get started.</p>
+      <div class="pro-tip">
+        <strong>Pro tip:</strong> Pin the SummarAI icon to your toolbar for one-click access. Right-click the extensions puzzle icon → Pin SummarAI.
+      </div>
+      <button class="next-btn primary" onclick="finishOnboarding()">Start Summarizing ✦</button>
+      <button class="back-btn" onclick="nextStep(2)">← Back</button>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="progress-dots">
+      <span class="dot active" data-step="1"></span>
+      <span class="dot" data-step="2"></span>
+      <span class="dot" data-step="3"></span>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+/* SummarAI — Onboarding Styles */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f9ff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onboarding-container {
+  max-width: 640px;
+  width: 100%;
+  padding: 24px;
+  position: relative;
+}
+
+.step {
+  display: none;
+  text-align: center;
+  background: white;
+  padding: 48px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  animation: fadeIn 0.3s ease;
+}
+
+.step.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.step-icon { font-size: 48px; margin-bottom: 16px; }
+
+h1 { font-size: 28px; color: #0f172a; margin-bottom: 8px; }
+h2 { font-size: 22px; color: #0f172a; margin-bottom: 16px; }
+
+.subtitle { font-size: 16px; color: #64748b; margin-bottom: 32px; line-height: 1.5; }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.feature-card {
+  padding: 20px 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.feature-emoji { font-size: 28px; display: block; margin-bottom: 8px; }
+.feature-card h3 { font-size: 14px; color: #0f172a; margin-bottom: 4px; }
+.feature-card p { font-size: 12px; color: #64748b; line-height: 1.4; }
+
+.tour-items { text-align: left; margin-bottom: 24px; }
+
+.tour-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tour-item:last-child { border-bottom: none; }
+
+.tour-number {
+  width: 28px;
+  height: 28px;
+  background: #0891b2;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.tour-item strong { color: #0f172a; }
+.tour-item p { color: #64748b; font-size: 13px; }
+
+kbd {
+  padding: 2px 6px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.ai-status {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: left;
+}
+
+.status-ready, .status-fallback {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.status-icon { font-size: 24px; flex-shrink: 0; }
+.status-ready strong, .status-fallback strong { color: #0f172a; display: block; margin-bottom: 4px; }
+.status-ready p, .status-fallback p { color: #64748b; font-size: 13px; line-height: 1.4; }
+.status-checking { color: #64748b; font-size: 14px; }
+
+.pro-tip {
+  text-align: left;
+  padding: 16px;
+  background: #ecfdf5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #065f46;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.next-btn {
+  padding: 12px 32px;
+  background: #0891b2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.next-btn:hover { background: #0e7490; transform: translateY(-1px); }
+.next-btn.primary { background: #0891b2; font-size: 16px; padding: 14px 36px; }
+
+.back-btn {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.back-btn:hover { color: #0891b2; }
+
+.progress-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: all 0.2s;
+}
+
+.dot.active { background: #0891b2; transform: scale(1.2); }
+
+@media (max-width: 480px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .step { padding: 32px 24px; }
+}

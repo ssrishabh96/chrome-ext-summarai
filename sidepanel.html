@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SummarAI</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-top">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">SummarAI</span>
+        <span class="badge-method" id="methodBadge" title="Summarization method"></span>
+      </div>
+      <div class="header-actions">
+        <button id="historyBtn" class="icon-btn" title="History">📋</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </div>
+    <div class="page-info" id="pageInfo">
+      <img id="pageFavicon" class="page-favicon" src="" alt="" onerror="this.style.display='none'">
+      <div class="page-meta">
+        <div class="page-title" id="pageTitle">Open a page to summarize</div>
+        <div class="page-stats" id="pageStats"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mode Switcher -->
+  <div class="mode-switcher" id="modeSwitcher">
+    <button class="mode-pill active" data-mode="keypoints" title="Key Points">
+      <span class="mode-icon">📌</span> Key Points
+    </button>
+    <button class="mode-pill" data-mode="executive" title="Executive Summary">
+      <span class="mode-icon">📝</span> Executive
+    </button>
+    <button class="mode-pill" data-mode="tldr" title="TL;DR">
+      <span class="mode-icon">⚡</span> TLDR
+    </button>
+    <button class="mode-pill" data-mode="custom" title="Custom Prompt">
+      <span class="mode-icon">🎯</span> Custom
+    </button>
+  </div>
+
+  <!-- Summarize Button -->
+  <div class="summarize-section" id="summarizeSection">
+    <button id="summarizeBtn" class="summarize-btn">
+      <span class="btn-icon">✦</span> Summarize This Page
+    </button>
+    <div class="shortcut-hint">or press <kbd>Alt</kbd>+<kbd>S</kbd></div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-section hidden" id="loadingSection">
+    <div class="loading-text" id="loadingText">Analyzing page...</div>
+    <div class="skeleton">
+      <div class="skeleton-line long"></div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line long"></div>
+      <div class="skeleton-line medium"></div>
+    </div>
+  </div>
+
+  <!-- Summary Display -->
+  <div class="summary-section hidden" id="summarySection">
+    <div class="summary-content" id="summaryContent"></div>
+    <div class="summary-meta" id="summaryMeta"></div>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-section hidden" id="errorSection">
+    <div class="error-icon">⚠️</div>
+    <div class="error-message" id="errorMessage">Something went wrong</div>
+    <button id="retryBtn" class="retry-btn">Try Again</button>
+  </div>
+
+  <!-- Unsupported Hardware State -->
+  <div class="unsupported-section hidden" id="unsupportedSection">
+    <div class="unsupported-icon">🔧</div>
+    <h3>On-Device AI Not Available</h3>
+    <p>Your device doesn't support Chrome's built-in AI yet, but SummarAI works for you using smart extractive summarization.</p>
+    <p class="subtle">Summaries are still private and processed locally.</p>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar hidden" id="actionBar">
+    <button id="copyBtn" class="action-btn" title="Copy summary">
+      <span>📋</span> Copy
+    </button>
+    <button id="exportBtn" class="action-btn" title="Export as markdown">
+      <span>📄</span> Export
+    </button>
+    <button id="newSummaryBtn" class="action-btn" title="Re-summarize">
+      <span>🔄</span> Redo
+    </button>
+  </div>
+
+  <!-- History Panel -->
+  <div class="history-panel hidden" id="historyPanel">
+    <div class="panel-header">
+      <button id="historyBackBtn" class="back-btn">← Back</button>
+      <h3>Summary History</h3>
+      <button id="clearHistoryBtn" class="clear-btn">Clear All</button>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel hidden" id="settingsPanel">
+    <div class="panel-header">
+      <button id="settingsBackBtn" class="back-btn">← Back</button>
+      <h3>Settings</h3>
+    </div>
+    <div class="settings-list">
+      <div class="setting-item">
+        <label>Default summary mode</label>
+        <select id="defaultMode">
+          <option value="keypoints">Key Points</option>
+          <option value="executive">Executive</option>
+          <option value="tldr">TLDR</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <label>Theme</label>
+        <select id="themeSelect">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="setting-item stats-section">
+        <h4>📊 Your Stats</h4>
+        <div id="statsDisplay" class="stats-display"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Prompt (inline banner) -->
+  <div class="review-banner hidden" id="reviewBanner">
+    <div class="review-text">Enjoying SummarAI? A quick rating helps others find it too.</div>
+    <div class="review-actions">
+      <a href="https://chrome.google.com/webstore" target="_blank" class="review-rate">⭐ Rate Now</a>
+      <button id="reviewDismiss" class="review-later">Maybe later</button>
+    </div>
+  </div>
+
+  <!-- Ad Space (feature-flagged, hidden by default) -->
+  <div class="ad-container hidden" id="adContainer">
+    <div class="ad-label">Sponsored</div>
+    <div class="ad-content" id="adContent">
+      <div class="tip-content" id="tipContent">💡 Tip: Try Custom Prompt mode for specific questions about this article</div>
+    </div>
+  </div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="ads.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

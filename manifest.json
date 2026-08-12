@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "SummarAI: AI Page Summarizer & Reader \u2014 On-Device, Private",
+  "version": "1.0.0",
+  "description": "Summarize any page in one click. On-device AI \u2014 no API key, no account, no cloud. Private, fast, free.",
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "SummarAI \u2014 Summarize this page"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "summarize": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "Summarize current page"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "homepage_url": "https://ssrishabh96.github.io/chrome-extensions/privacy/summarai.html"
+}
